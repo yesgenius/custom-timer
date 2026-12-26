@@ -1,7 +1,7 @@
 {
   "version": 1,
   "onboarding": {
-    "active": "free-1",
+    "active": "free-3",
     "schemes": {
       "free-1": { "freeWorkouts": 1 },
       "free-3": { "freeWorkouts": 3 }
