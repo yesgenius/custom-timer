@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "onboarding": {
+    "active": "free-1",
+    "schemes": {
+      "free-1": { "freeWorkouts": 1 },
+      "free-3": { "freeWorkouts": 3 }
+    }
+  },
+  "rating": {
+    "askReasonUpToStars": 3
+  },
+  "links": {
+    "privacy": "https://yesgenius.github.io/custom-timer/privacy/",
+    "terms": "https://yesgenius.github.io/custom-timer/terms/",
+    "shareApp": "https://apps.apple.com/us/app/id1279716547"
+  },
+  "feedback": {
+    "settingsForm": "https://docs.google.com/forms/d/e/1FAIpQLSeqjlI40wIBslYkKcoF9BB4AWHxnWvlxzcsOj0ltzA2yLcH9A/viewform",
+    "lowRatingForm": "https://docs.google.com/forms/d/e/1FAIpQLScYPfK8L4zOpjKzRPlw_cKmsaOTiqnLjTlGi_Zh53ObFro88Q/viewform",
+    "fields": {
+      "message": 2024785843,
+      "name": 1385882000,
+      "email": 1082265265,
+      "rating": 237086899,
+      "appVersion": 1202261863,
+      "iosVersion": 702591630,
+      "iphoneModel": 1525621630,
+      "appLanguage": 479996345
+    }
+  }
+}
