@@ -41,5 +41,34 @@ class Settings(unittest.TestCase):
             self.bad(lambda d: d.pop(k))
 
 
+class SettingsOfTheStoreVersion(unittest.TestCase):
+    good = json.loads((ROOT / "config/v2.json").read_text(encoding="utf-8"))
+
+    def bad(self, change):
+        d = copy.deepcopy(self.good); change(d)
+        self.assertTrue(problems(json.dumps(d), 2))
+
+    def test_published_file(self):
+        self.assertEqual(problems(json.dumps(self.good), 2), [])
+
+    def test_the_versions_are_not_mixed_up(self):
+        self.assertTrue(problems(json.dumps(self.good), 1))
+        self.assertTrue(problems(json.dumps(GOOD), 2))
+
+    def test_days(self):
+        for owner, key in (("offer", "freeDays"), ("rating", "pauseDays")):
+            for v in (0, 1, 7, 30, 60, 365):
+                d = copy.deepcopy(self.good); d[owner][key] = v
+                self.assertEqual(problems(json.dumps(d), 2), [])
+            for v in (-1, 366, 1.5, "14", True, None):
+                self.bad(lambda d: d[owner].update({key: v}))
+
+    def test_missing_parts(self):
+        for k in self.good:
+            self.bad(lambda d: d.pop(k))
+        self.bad(lambda d: d["feedback"].update(form="https://forms.gle/abc"))
+        self.bad(lambda d: d["links"].update(privacy="https://apps.apple.com/app/id1"))
+
+
 if __name__ == "__main__":
     unittest.main()

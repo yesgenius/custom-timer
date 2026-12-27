@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "offer": {
+    "freeDays": 14
+  },
+  "rating": {
+    "pauseDays": 7
+  },
+  "links": {
+    "privacy": "https://yesgenius.github.io/custom-timer/privacy/",
+    "terms": "https://yesgenius.github.io/custom-timer/terms/"
+  },
+  "feedback": {
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSeqjlI40wIBslYkKcoF9BB4AWHxnWvlxzcsOj0ltzA2yLcH9A/viewform",
+    "fields": {
+      "message": 2024785843,
+      "name": 1385882000,
+      "email": 1082265265,
+      "appVersion": 1202261863,
+      "iosVersion": 702591630,
+      "iphoneModel": 1525621630,
+      "appLanguage": 479996345
+    }
+  }
+}
