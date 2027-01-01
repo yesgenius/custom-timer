@@ -18,7 +18,7 @@ jobs:
       - run: python3 checks/check.py
       - run: python3 -m unittest -q
         working-directory: checks
-      - run: mkdir _site && cp -R config privacy terms _site/
+      - run: mkdir _site && cp -R config privacy terms prototype _site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
