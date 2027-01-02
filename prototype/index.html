@@ -628,7 +628,7 @@ document.querySelector('#big2').onclick=()=>document.querySelector('#big').click
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),clean=s=>String(s).replace(/[<>&"`\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,40).trim(),copyOf=t=>JSON.parse(JSON.stringify(t));
 const swTpl=()=>GROUPS.flatMap(g=>g.list).find(t=>t.lap&&!t.race),SWT=()=>theOne(0)||swTpl(),inp=(k,v,ph,x='')=>`<input class="inp" data-i="${k}" value="${esc(v)}" placeholder="${esc(ph)}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" ${x}>`;
 const opT=()=>st.sb=='tpl'?tplT():st.list[st.m],opN=()=>st.op??(opT().race||1);
-const SWO=own=>{const n=opN(),g=n>1,o=g?theOne(1):SWT(),nm=g?'Групповой секундомер':'Секундомер',dots=own?(o&&st.list.includes(o)?'sdots':''):st.intro?'':'tdots',say=!st.intro&&!st.noh&&!st.ed;
+const SWO=own=>{const n=opN(),g=n>1,o=g?theOne(1):SWT(),nm=g?'Групповой секундомер':'Секундомер',dots=own?(o&&st.list.includes(o)?'sdots':''):st.intro?'':'tdots',say=!st.intro&&!st.noh&&!st.ed&&(!g||st.list.includes(o)&&o.race==n);
  return `${status()}<div class="ob yt">${back}${dots?`<div class="rnd code" data-a="${dots}">${ic('ellipsis',26,'var(--ink)')}</div>`:''}<h1 class="top" style="font-size:${Math.min(46,(g?340:374)/wide('Headline',nm.toUpperCase())*.97).toFixed(1)}px;height:52px;line-height:56px!important">${nm}</h1><p class="sub">${g?'Время каждого отдельно':about({...o,lap:60})}</p><div class="lns slim"><div class="ln w" style="justify-content:center"><em style="width:auto">0:00</em></div>${row('ppl','n',n,many(n,'человек','человека','человек'),n==1?'стартует':'стартуют',st.ed)}${g?'':lapRow(o.laps)}</div><div style="flex:1"></div>${st.ed?`<div class="two stp2"><div data-a="less">${ic('minus',34,'var(--ink)')}</div><div data-a="plus">${ic('plus',34,'var(--ink)')}</div></div>`:say?`<div class="say2"><i class="orb"></i><div><span>Или скажите Siri</span><b>${SAYS(nm)}</b></div></div>`:''}${start(own?'sgo':'tstart')}${quiet(['Изменить',own?'edit':'tedit'])}</div>${homebar()}`};
 const swGet=n=>{const o=theOne(n>1)||(n>1?RACE(n):{...LP(),...copyOf(swTpl()||{}),name:'Секундомер'});if(n>1)o.race=n;return o};
 const wasOpen=()=>st.sb=='see'?st.list[st.m]:null;
@@ -682,7 +682,7 @@ const settled=o=>{const src=st.src,run=st.past[st.past.length-1]=='work';st.edit
  if(st.intro)return begin(o);if(!st.list.includes(o))top1(o);
  if(run){const p=st.pend;st.past.pop();clearInterval(tick);load(o,0);st.past.pop();st.run=0;st.fresh=1;st.pend=o;st.cnt=0;return draw()}
  if(st.past[st.past.length-1]=='see')st.past.pop();else st.past=[];st.m=st.list.indexOf(o);st.at='see';st.ed=null;draw()};
-ACT.save=()=>{const d=st.edit,src=st.src;if(d.lap){const o=swGet(d.ppl);if(d.ppl<2){o.sig=d.sig;o.prep=d.prep;o.laps=d.laps}return settled(o)}
+ACT.save=()=>{const d=st.edit,src=st.src;if(d.lap){const o=swGet(d.ppl);const q=d.ppl<2?o:SWT();q.sig=d.sig;q.prep=d.prep;q.laps=d.laps;return settled(o)}
  d.name=clean(d.name)||st.was0;if(!src||nkey(d.name)!=nkey(src.name))d.name=name2(d.name,src);
  if(!src){delete d.tid;if(st.intro)st.built=d;return settled(d)}
  const rest=({name,tid,vo,...x})=>JSON.stringify(x),other=rest(src)!=rest(d),same1=!other&&src.name==d.name;if(other&&st.kept&&st.kept.t===src)st.kept=null;
